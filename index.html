@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AirBridge — Buy Airtime on WhatsApp</title>
-  <meta name="description" content="Send airtime to any Zimbabwe network instantly via WhatsApp. Powered by EcoCash. No app needed." />
-  <meta property="og:title" content="AirBridge — Buy Airtime on WhatsApp" />
-  <meta property="og:description" content="Send airtime to any Zimbabwe network instantly via WhatsApp. Powered by EcoCash. No app needed." />
+  <title>AirBridge — ZESA, Bills & Airtime on WhatsApp</title>
+  <meta name="description" content="Buy ZESA tokens, pay bills, and get airtime and data, all in one WhatsApp chat. Pay securely from your phone. No app needed." />
+  <meta property="og:title" content="AirBridge — ZESA, Bills & Airtime on WhatsApp" />
+  <meta property="og:description" content="Buy ZESA tokens, pay bills, and get airtime and data, all in one WhatsApp chat. Pay securely from your phone. No app needed." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <meta property="og:image" content="logo.png" />
@@ -331,6 +331,7 @@
       flex-direction: column; 
       gap: 6px; 
       overflow-y: hidden;
+      justify-content: flex-end;
     }
     .wa-notice {
       background: #FEF1C8;
@@ -364,6 +365,13 @@
       border-radius: 14px 14px 14px 4px;
     }
     .bubble-bot b { color: #000; font-weight: 600; }
+    .wa-list-btn {
+      display: block; margin: 6px -11px -7px; padding: 7px 0;
+      border-top: 1px solid rgba(0,0,0,.08);
+      text-align: center; color: #0a7cff; font-weight: 600; font-size: .78rem;
+    }
+    .wa-token { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; letter-spacing: .02em; }
+    .chip-label { font-size: .8rem; color: var(--text-muted); margin: 26px 0 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
     .bubble .time {
       font-size: .55rem;
       color: rgba(0,0,0,.45);
@@ -492,7 +500,7 @@
     }
 
     /* ─── NETWORKS ──────────────────────────────────────── */
-    #networks {
+    #services {
       padding: 80px 0;
       background: var(--bg);
     }
@@ -738,6 +746,10 @@
       .footer-inner { flex-direction: column; text-align: center; }
       #hero { padding-top: 110px; }
     }
+    /* Phones: the hero has its own WhatsApp button, so drop the one in the bar (it ran off-screen) */
+    @media (max-width: 640px) { #nav-cta { display: none; } }
+    /* Decorative circles must not widen the page on phones */
+    html, body { overflow-x: hidden; }
   </style>
 </head>
 
@@ -752,10 +764,10 @@
         </a>
         <ul class="nav-links" id="navLinks">
           <li><a href="#how">How it works</a></li>
-          <li><a href="#networks">Networks</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#trust">Why AirBridge</a></li>
         </ul>
-        <a href="https://wa.me/263715961756?text=BUY" class="btn btn-primary" id="nav-cta">
+        <a href="https://wa.me/263715961756?text=hi" class="btn btn-primary" id="nav-cta">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.569-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.109.548 4.09 1.508 5.813L.057 23.785c-.063.236.135.457.374.398l6.098-1.424A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.572 9.572 0 01-4.895-1.348l-.35-.208-3.619.846.884-3.523-.228-.363A9.578 9.578 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
           Get started on WhatsApp
         </a>
@@ -772,13 +784,13 @@
       <div class="hero-grid">
         <!-- Left -->
         <div class="hero-left reveal">
-          <span class="section-tag">Zimbabwe's airtime platform</span>
-          <h1 class="hero-headline">Buy airtime on<br><em>WhatsApp</em></h1>
+          <span class="section-tag">ZESA · Bills · Airtime · Data</span>
+          <h1 class="hero-headline">Pay it all on<br><em>WhatsApp</em></h1>
           <p class="hero-sub">
-            Send airtime to any Econet, NetOne, or Telecel number in seconds — right from your WhatsApp chat. Powered by EcoCash.
+            ZESA tokens, bill payments, airtime and data bundles — buy them all from one WhatsApp chat and pay securely from your phone.
           </p>
           <div class="hero-ctas">
-            <a href="https://wa.me/263715961756?text=BUY" class="btn btn-wa btn-lg" id="hero-cta-wa">
+            <a href="https://wa.me/263715961756?text=hi" class="btn btn-wa btn-lg" id="hero-cta-wa">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.569-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.109.548 4.09 1.508 5.813L.057 23.785c-.063.236.135.457.374.398l6.098-1.424A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.572 9.572 0 01-4.895-1.348l-.35-.208-3.619.846.884-3.523-.228-.363A9.578 9.578 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
               Start on WhatsApp
             </a>
@@ -793,15 +805,15 @@
             <div class="hero-badge hero-badge-tl">
               <span class="badge-icon">⚡</span>
               <div>
-                <div style="font-size:.72rem;color:var(--text-muted);margin-bottom:1px;">Delivery speed</div>
-                <div style="font-weight:700;color:var(--primary);">Instant delivery</div>
+                <div style="font-size:.72rem;color:var(--text-muted);margin-bottom:1px;">ZESA tokens</div>
+                <div style="font-weight:700;color:var(--primary);">Sent right in the chat</div>
               </div>
             </div>
             <div class="hero-badge hero-badge-br">
-              <span class="badge-icon" style="font-family: var(--font-head); font-weight: 800; font-size: 1rem; color: var(--wa);">USD</span>
+              <span class="badge-icon">🧾</span>
               <div>
-                <div style="font-size:.72rem;color:var(--text-muted);margin-bottom:1px;">Networks covered</div>
-                <div style="font-weight:700;color:var(--primary);">Econet · NetOne · Telecel</div>
+                <div style="font-size:.72rem;color:var(--text-muted);margin-bottom:1px;">One chat for</div>
+                <div style="font-weight:700;color:var(--primary);">ZESA · Bills · Airtime · Data</div>
               </div>
             </div>
 
@@ -825,22 +837,22 @@
                   <div class="wa-notice">
                     🔒 Messages are end-to-end encrypted.
                   </div>
-                  <div class="bubble bubble-user">Hey! How do I buy airtime?<span class="time">10:01 AM <span style="color:#53bDEB">✓✓</span></span></div>
+                  <div class="bubble bubble-user">hi<span class="time">10:01 AM <span style="color:#53bDEB">✓✓</span></span></div>
                   <div class="bubble bubble-bot">
-                    Welcome to <b>AirBridge</b> 🌉<br>
-                    Reply <b>BUY</b> to start buying airtime.
+                    👋 Welcome to <b>AirBridge</b>!<br>
+                    What would you like to buy?
                     <span class="time">10:01 AM</span>
+                    <span class="wa-list-btn">☰ Services</span>
                   </div>
-                  <div class="bubble bubble-user">BUY<span class="time">10:02 AM <span style="color:#53bDEB">✓✓</span></span></div>
+                  <div class="bubble bubble-user">ZESA tokens · $10<span class="time">10:02 AM <span style="color:#53bDEB">✓✓</span></span></div>
                   <div class="bubble bubble-bot">
-                    Which network?<br>
-                    1️⃣ Econet &nbsp; 2️⃣ NetOne<br>
+                    📋 <b>Account: T MOYO</b><br>
+                    Total $10.25 · approve to pay
                     <span class="time">10:02 AM</span>
                   </div>
-                  <div class="bubble bubble-user">Econet $5 for 0771234567<span class="time">10:02 AM <span style="color:#53bDEB">✓✓</span></span></div>
                   <div class="bubble bubble-bot">
-                    ✅ Confirm via <b>EcoCash</b><br>
-                    <i style="opacity:.6;font-size: .75rem;">Approve prompt on your phone!</i>
+                    ⚡ Your token:<br>
+                    <span class="wa-token">1234 5678 9012 3456 7890</span>
                     <span class="time">10:03 AM</span>
                   </div>
                 </div>
@@ -864,7 +876,7 @@
     <div class="container">
       <div class="section-intro reveal">
         <span class="section-tag">Simple process</span>
-        <h2 class="section-heading" style="margin-top:14px;">Three steps, that's it</h2>
+        <h2 class="section-heading" style="margin-top:14px;">Four steps, that's it</h2>
         <p style="color:var(--text-muted);margin-top:12px;font-size:1rem;max-width:500px;margin-left:auto;margin-right:auto;">
           No apps to download. No accounts to create. Just open WhatsApp.
         </p>
@@ -872,34 +884,41 @@
       <div class="steps-grid">
         <div class="step-card reveal" style="transition-delay:.05s">
           <div class="step-num">01</div>
-          <h3>Message us</h3>
-          <p>Send <strong>'BUY'</strong> to our WhatsApp number to kick off the process.</p>
+          <h3>Say hi</h3>
+          <p>Send <strong>hi</strong> to our WhatsApp number to open the menu.</p>
         </div>
         <div class="step-card reveal" style="transition-delay:.1s">
           <div class="step-num">02</div>
-          <h3>Enter details</h3>
-          <p>Tell us the network, amount, and the recipient's phone number.</p>
+          <h3>Choose &amp; check</h3>
+          <p>Pick ZESA, a bill, airtime or data and enter the meter, account or phone number. We check it with the provider before you pay.</p>
         </div>
         <div class="step-card reveal" style="transition-delay:.15s">
           <div class="step-num">03</div>
-          <h3>Pay via EcoCash</h3>
-          <p>Approve the payment prompt that appears on your phone — done.</p>
+          <h3>Pay securely</h3>
+          <p>Approve the payment on your phone — done.</p>
         </div>
         <div class="step-card reveal" style="transition-delay:.2s">
           <div class="step-num">04</div>
-          <h3>Airtime delivered</h3>
-          <p>Recipient gets airtime instantly. You receive a digital receipt.</p>
+          <h3>Delivered</h3>
+          <p>Your ZESA token, bill confirmation or receipt arrives right in the chat. Airtime and bundles land in seconds.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ════════════════ NETWORKS ════════════════ -->
-  <section id="networks">
+  <section id="services">
     <div class="container">
       <div class="networks-inner reveal">
-        <span class="section-tag">Coverage</span>
-        <h2 class="section-heading">All major Zimbabwe networks</h2>
+        <span class="section-tag">What you can buy</span>
+        <h2 class="section-heading">Everything in one chat</h2>
+        <div class="chip-list">
+          <div class="chip">⚡ ZESA tokens</div>
+          <div class="chip">🧾 Bill payments</div>
+          <div class="chip">📱 Airtime</div>
+          <div class="chip">🌐 Data bundles</div>
+        </div>
+        <div class="chip-label">Airtime &amp; data on every network</div>
         <div class="chip-list">
           <div class="chip">
             <span class="chip-dot" style="background:#00A550;"></span>
@@ -915,8 +934,7 @@
           </div>
         </div>
         <div class="chip-powered">
-          <span>Payments powered by</span>
-          <span class="ecobadge">EcoCash</span>
+          <span>🔒 Pay securely from your phone</span>
         </div>
       </div>
     </div>
@@ -933,12 +951,12 @@
         <div class="trust-card reveal" style="transition-delay:.05s">
           <div class="trust-icon">🔒</div>
           <h3>Secure payments</h3>
-          <p>All transactions go through EcoCash. We never store your PIN or wallet credentials.</p>
+          <p>Payments go through licensed payment providers. We never see or store your PIN, card or wallet details.</p>
         </div>
         <div class="trust-card reveal" style="transition-delay:.1s">
-          <div class="trust-icon" style="background:linear-gradient(135deg,#C8960C,#e5ad22);">⚡</div>
-          <h3>Instant delivery</h3>
-          <p>Airtime is sent within seconds of payment confirmation — no waiting, no hassle.</p>
+          <div class="trust-icon" style="background:linear-gradient(135deg,#C8960C,#e5ad22);">✅</div>
+          <h3>Checked before you pay</h3>
+          <p>We confirm the number or meter with the provider before you are charged. If an order can't go through, you're refunded.</p>
         </div>
         <div class="trust-card reveal" style="transition-delay:.15s">
           <div class="trust-icon" style="background:linear-gradient(135deg,#25D366,#1aaa52);">💬</div>
@@ -952,9 +970,9 @@
   <!-- ════════════════ CTA BAND ════════════════ -->
   <section id="cta">
     <div class="container reveal">
-      <h2>Ready to buy airtime?</h2>
-      <p>Join thousands of Zimbabweans using AirBridge every day</p>
-      <a href="https://wa.me/263715961756?text=BUY" class="wa-btn-lg" id="cta-wa">
+      <h2>Ready to pay?</h2>
+      <p>ZESA, bills, airtime and data — all from one WhatsApp chat.</p>
+      <a href="https://wa.me/263715961756?text=hi" class="wa-btn-lg" id="cta-wa">
         <svg class="wa-icon-lg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.569-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
           <path d="M12 0C5.373 0 0 5.373 0 12c0 2.109.548 4.09 1.508 5.813L.057 23.785c-.063.236.135.457.374.398l6.098-1.424A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.572 9.572 0 01-4.895-1.348l-.35-.208-3.619.846.884-3.523-.228-.363A9.578 9.578 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/>
@@ -971,7 +989,7 @@
         <div class="footer-logo">
           <img src="logo.png" alt="AirBridge Logo">
         </div>
-        <p class="footer-copy">© 2025 AirBridge Zimbabwe. All rights reserved.</p>
+        <p class="footer-copy">© 2026 AirBridge Zimbabwe. All rights reserved.</p>
         <ul class="footer-links">
           <li><a href="#" id="footer-privacy">Privacy</a></li>
           <li><a href="#" id="footer-terms">Terms</a></li>
