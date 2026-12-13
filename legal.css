@@ -1,0 +1,88 @@
+/* Shared styles for About, Terms and Privacy (same colours and fonts as index.html) */
+:root {
+  --primary: #1A3C5E;
+  --primary-dark: #122d47;
+  --accent: #C8960C;
+  --wa: #25D366;
+  --text: #0d1f30;
+  --text-muted: #556a7e;
+  --border: #d6dce5;
+  --surface: #F5F7FA;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.7;
+}
+a { color: var(--primary); }
+.bar {
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.bar img { height: 40px; width: auto; display: block; }
+.bar a.home { font-size: .9rem; text-decoration: none; color: var(--text-muted); }
+.bar a.home:hover { color: var(--primary); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+main { padding-top: 48px; padding-bottom: 64px; }
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.updated { color: var(--text-muted); font-size: .9rem; margin-bottom: 32px; }
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin: 36px 0 10px;
+}
+p, li { font-size: 1rem; }
+p + p { margin-top: 12px; }
+ul { margin: 10px 0 0 22px; }
+li + li { margin-top: 6px; }
+.lead {
+  font-size: 1.1rem;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 18px 20px;
+  border-radius: 8px;
+}
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+.details dt { color: var(--text-muted); }
+.details dd { margin: 0; }
+footer {
+  background: var(--primary-dark);
+  color: rgba(255,255,255,.6);
+  font-size: .82rem;
+  line-height: 1.7;
+  padding: 28px 0;
+}
+footer strong { color: rgba(255,255,255,.9); font-weight: 500; }
+footer a { color: rgba(255,255,255,.8); }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { color: #fff; }
+@media (max-width: 560px) {
+  .details { grid-template-columns: 1fr; gap: 2px; }
+  .details dd { margin-bottom: 10px; }
+}

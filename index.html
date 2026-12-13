@@ -693,6 +693,18 @@
       transition: color var(--transition);
     }
     .footer-links a:hover { color: #fff; }
+    .footer-company {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .82rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.6);
+    }
+    .footer-company strong { color: rgba(255,255,255,.9); font-weight: 500; }
+    .footer-company a { color: rgba(255,255,255,.8); }
+    .footer-company a:hover { color: #fff; }
+    @media (max-width: 640px) { .footer-company { text-align: center; } }
 
     /* ─── SCROLL ANIMATIONS ─────────────────────────────── */
     .reveal {
@@ -989,12 +1001,17 @@
         <div class="footer-logo">
           <img src="logo.png" alt="AirBridge Logo">
         </div>
-        <p class="footer-copy">© 2026 AirBridge Zimbabwe. All rights reserved.</p>
         <ul class="footer-links">
-          <li><a href="#" id="footer-privacy">Privacy</a></li>
-          <li><a href="#" id="footer-terms">Terms</a></li>
-          <li><a href="#" id="footer-contact">Contact</a></li>
+          <li><a href="about.html" id="footer-about">About</a></li>
+          <li><a href="privacy.html" id="footer-privacy">Privacy</a></li>
+          <li><a href="terms.html" id="footer-terms">Terms</a></li>
+          <li><a href="about.html#contact" id="footer-contact">Contact</a></li>
         </ul>
+      </div>
+      <div class="footer-company">
+        <p>AirBridge is a product of <strong>Mount Moriah Holdings (Private) Limited</strong>, a company registered in Zimbabwe, Reg.&nbsp;No.&nbsp;117737A0262026.</p>
+        <p>9040 Rusike 3, Marondera, Mashonaland East, Zimbabwe · Phone &amp; WhatsApp <a href="https://wa.me/263781894493">+263 78 189 4493</a></p>
+        <p>© 2026 Mount Moriah Holdings (Private) Limited, trading as AirBridge. All rights reserved.</p>
       </div>
     </div>
   </footer>
